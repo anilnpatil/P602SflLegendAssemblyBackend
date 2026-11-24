@@ -5,14 +5,16 @@ import java.util.Map;
 public final class MachineReportQueries {
 
   private static final Map<String, MachineTable> MACHINES = Map.of(
-      "30A-LH", new MachineTable("30A-LH", "machine30alh", "Machine30ALh", false, true, false),
-      "30A-RH", new MachineTable("30A-RH", "machine30arh", "Machine30ARh", false, true, false),
-      "30B", new MachineTable("30B", "machine30b", "Machine30B", false, false, true),
-      "40A-LH", new MachineTable("40A-LH", "machine40alh", "Machine40ALh", true, true, false),
-      "40A-RH", new MachineTable("40A-RH", "machine40arh", "Machine40ARh", true, true, false),
-      "40B", new MachineTable("40B", "machine40b", "Machine40B", false, false, true),
-      "50-LH", new MachineTable("50-LH", "machine50lh", "Machine50Lh", false, true, false),
-      "50-RH", new MachineTable("50-RH", "machine50rh", "Machine50Rh", false, true, false));
+      "30A-LH", new MachineTable("30A-LH", "machine30alh", "Machine30ALh", false, true, false, true, false),
+      "30A-RH", new MachineTable("30A-RH", "machine30arh", "Machine30ARh", false, true, false, true, false),
+      "30B", new MachineTable("30B", "machine30b", "Machine30B", false, false, true, false, false),
+      "40A-LH", new MachineTable("40A-LH", "machine40alh", "Machine40ALh", true, true, false, false, false),
+      "40A-RH", new MachineTable("40A-RH", "machine40arh", "Machine40ARh", true, true, false, false, false),
+      "40B", new MachineTable("40B", "machine40b", "Machine40B", false, false, true, false, false),
+      "50A-LH", new MachineTable("50A-LH", "machine50alh", "Machine50ALh", false, false, false, false, false),
+      "50A-RH", new MachineTable("50A-RH", "machine50arh", "Machine50ARh", false, false, false, false, false),
+      "50B-LH", new MachineTable("50B-LH", "machine50blh", "Machine50BLh", false, false, false, false, true),
+      "50B-RH", new MachineTable("50B-RH", "machine50brh", "Machine50BRh", false, false, false, false, true));
 
   private MachineReportQueries() {
   }
@@ -60,6 +62,8 @@ public final class MachineReportQueries {
         "air_gauge1_min", "air_gauge1_actual", "air_gauge1_max", "air_gauge1_status");
     String airGauge2 = operationValues(machine.hasAirGauges(),
         "air_gauge2_min", "air_gauge2_actual", "air_gauge2_max", "air_gauge2_status");
+    String guideStatuses = operationValues(machine.hasGuideStatuses(),
+        "outer_guide_status", "inner_guide_status");
     String outerDiameter = operationValues(machine.hasDiameterChecks(),
         "outer_dia_min", "outer_dia_actual", "outer_dia_max", "outer_dia_status");
     String innerDiameter = operationValues(machine.hasDiameterChecks(),
@@ -68,14 +72,19 @@ public final class MachineReportQueries {
         "mini_load", "actual_load", "max_load", "load_status");
     String displacement = operationValues(machine.hasLoadChecks(),
         "min_displacement", "actual_displacement", "max_displacement", "displacement_status");
+    String holeStatuses = operationValues(machine.hasHoleStatuses(),
+        "hole_1_status", "hole_2_status", "hole_3_status", "hole_4_status",
+        "hole_5_status", "hole_6_status", "hole_7_status", "hole_8_status");
+    String holeStatus = operationValues(machine.machineCode().startsWith("50A-"), "hole_status");
 
     return """
         SELECT '%s' AS machine_code, '%s' AS entity_name, id, final_status, barcode, operator_name,
-               shift, %s, %s, %s, %s, %s, %s,
+               shift, %s, %s, %s, %s, %s, %s, %s, %s, %s,
                ok_count, not_ok_count, total_part_count, cycle_time, cycle_start_time, cycle_end_time
         FROM %s
         """.formatted(machine.machineCode(), machine.entityName(), airGauge1, airGauge2,
-        outerDiameter, innerDiameter, load, displacement, machine.tableName());
+        guideStatuses, outerDiameter, innerDiameter, load, displacement, holeStatuses, holeStatus,
+        machine.tableName());
   }
 
   private static String operationValues(boolean present, String... columnNames) {
@@ -94,6 +103,8 @@ public final class MachineReportQueries {
       String entityName,
       boolean hasDiameterChecks,
       boolean hasAirGauges,
-      boolean hasLoadChecks) {
+      boolean hasLoadChecks,
+      boolean hasGuideStatuses,
+      boolean hasHoleStatuses) {
   }
 }

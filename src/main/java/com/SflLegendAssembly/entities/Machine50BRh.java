@@ -14,8 +14,8 @@ import lombok.Setter;
 @Getter 
 @Setter 
 @Entity 
-@Table(name = "machine50rh")
-public class Machine50Rh {
+@Table(name = "machine50brh")
+public class Machine50BRh {
   @Id 
   @GeneratedValue (strategy = GenerationType.IDENTITY)
   private Long id;
@@ -26,22 +26,22 @@ public class Machine50Rh {
   private Integer shift;
   @Column (name = "cycle_start_time")
   private LocalDateTime cycleStartTime;
-  @Column (name = "air_gauge1_min")  
-  private Float airGauge1Min;
-  @Column (name = "air_gauge1_actual")
-  private Float airGauge1Actual; 
-  @Column (name = "air_gauge1_max")
-  private Float airGauge1Max;
-  @Column (name = "air_gauge1_status")
-  private Integer airGauge1Status;
-  @Column (name = "air_gauge2_min")
-  private Float airGauge2Min;
-  @Column (name = "air_gauge2_actual")
-  private Float airGauge2Actual;
-  @Column (name = "air_gauge2_max")
-  private Float airGauge2Max;
-  @Column (name = "air_gauge2_status")
-  private Integer airGauge2Status;
+  @Column (name = "hole_1_status")  
+  private Integer hole1Status;
+  @Column (name = "hole_2_status")  
+  private Integer hole2Status;
+  @Column (name = "hole_3_status")  
+  private Integer hole3Status;
+  @Column (name = "hole_4_status")  
+  private Integer hole4Status;
+  @Column (name = "hole_5_status")  
+  private Integer hole5Status;
+  @Column (name = "hole_6_status")  
+  private Integer hole6Status;
+  @Column (name = "hole_7_status")  
+  private Integer hole7Status;
+  @Column (name = "hole_8_status")  
+  private Integer hole8Status;  
   @Column (name = "final_status")
   private Integer finalStatus;
   @Column(name = "ok_count")

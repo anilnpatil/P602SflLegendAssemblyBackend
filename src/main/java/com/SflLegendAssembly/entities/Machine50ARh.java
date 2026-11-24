@@ -14,8 +14,8 @@ import lombok.Setter;
 @Getter 
 @Setter 
 @Entity 
-@Table(name = "machine50lh")
-public class Machine50Lh {
+@Table(name = "machine50arh")
+public class Machine50ARh {
   @Id 
   @GeneratedValue (strategy = GenerationType.IDENTITY)
   private Long id;
@@ -26,22 +26,8 @@ public class Machine50Lh {
   private Integer shift;
   @Column (name = "cycle_start_time")
   private LocalDateTime cycleStartTime;
-  @Column (name = "air_gauge1_min")  
-  private Float airGauge1Min;
-  @Column (name = "air_gauge1_actual")
-  private Float airGauge1Actual; 
-  @Column (name = "air_gauge1_max")
-  private Float airGauge1Max;
-  @Column (name = "air_gauge1_status")
-  private Integer airGauge1Status;
-  @Column (name = "air_gauge2_min")
-  private Float airGauge2Min;
-  @Column (name = "air_gauge2_actual")
-  private Float airGauge2Actual;
-  @Column (name = "air_gauge2_max")
-  private Float airGauge2Max;
-  @Column (name = "air_gauge2_status")
-  private Integer airGauge2Status;
+  @Column (name = "hole_status")
+  private Integer holeStatus;
   @Column (name = "final_status")
   private Integer finalStatus;
   @Column(name = "ok_count")
@@ -53,5 +39,5 @@ public class Machine50Lh {
   @Column(name = "cycle_time")
   private Integer cycleTime;
   @Column(name = "cycle_end_time")
-  private LocalDateTime cycleEndTime;  
-}
+  private LocalDateTime cycleEndTime; 
+}   

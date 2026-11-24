@@ -7,8 +7,8 @@ import java.util.Map;
 public final class ProductionSummaryQueries {
 
   private static final Map<String, String> TABLES = Map.of(
-      "LH", "machine50lh",
-      "RH", "machine50rh");
+      "LH", "machine50blh",
+      "RH", "machine50brh");
 
   private ProductionSummaryQueries() {
   }

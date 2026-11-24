@@ -8,17 +8,20 @@ import java.util.Map;
 public final class OverallReportQueries {
 
   private static final Map<String, MachineTable> MACHINES = Map.of(
-      "30A-LH", new MachineTable("30A-LH", "machine30alh", "Machine30ALh", true, false, false),
-      "30A-RH", new MachineTable("30A-RH", "machine30arh", "Machine30ARh", true, false, false),
-      "30B", new MachineTable("30B", "machine30b", "Machine30B", false, false, true),
-      "40A-LH", new MachineTable("40A-LH", "machine40alh", "Machine40ALh", true, true, false),
-      "40A-RH", new MachineTable("40A-RH", "machine40arh", "Machine40ARh", true, true, false),
-      "40B", new MachineTable("40B", "machine40b", "Machine40B", false, false, true),
-      "50-LH", new MachineTable("50-LH", "machine50lh", "Machine50Lh", true, false, false),
-      "50-RH", new MachineTable("50-RH", "machine50rh", "Machine50Rh", true, false, false));
+      "30A-LH", new MachineTable("30A-LH", "machine30alh", "Machine30ALh", true, false, false, true, false),
+      "30A-RH", new MachineTable("30A-RH", "machine30arh", "Machine30ARh", true, false, false, true, false),
+      "30B", new MachineTable("30B", "machine30b", "Machine30B", false, false, true, false, false),
+      "40A-LH", new MachineTable("40A-LH", "machine40alh", "Machine40ALh", true, true, false, false, false),
+      "40A-RH", new MachineTable("40A-RH", "machine40arh", "Machine40ARh", true, true, false, false, false),
+      "40B", new MachineTable("40B", "machine40b", "Machine40B", false, false, true, false, false),
+      "50A-LH", new MachineTable("50A-LH", "machine50alh", "Machine50ALh", false, false, false, false, false),
+      "50A-RH", new MachineTable("50A-RH", "machine50arh", "Machine50ARh", false, false, false, false, false),
+      "50B-LH", new MachineTable("50B-LH", "machine50blh", "Machine50BLh", false, false, false, false, true),
+      "50B-RH", new MachineTable("50B-RH", "machine50brh", "Machine50BRh", false, false, false, false, true));
 
   private static final List<String> MACHINE_ORDER = List.of(
-      "30A-LH", "30A-RH", "30B", "40A-LH", "40A-RH", "40B", "50-LH", "50-RH");
+      "30A-LH", "30A-RH", "30B", "40A-LH", "40A-RH", "40B",
+      "50A-LH", "50A-RH", "50B-LH", "50B-RH");
 
   private OverallReportQueries() {
   }
@@ -47,7 +50,7 @@ public final class OverallReportQueries {
     };
     List<String> completionQueries = new ArrayList<>();
     for (String completionSide : completionSides) {
-      String table = completionSide.equals("LH") ? "machine50lh" : "machine50rh";
+      String table = completionSide.equals("LH") ? "machine50blh" : "machine50brh";
       completionQueries.add(completionSelect(table, completionSide, filterBarcode, filterShift));
       addFilterParameters(parameters, startDate, endDate, barcode, shift, filterBarcode, filterShift);
     }
@@ -84,10 +87,14 @@ public final class OverallReportQueries {
         SELECT c.machine_code, c.entity_name, c.id, c.final_status, c.barcode, c.operator_name,
                c.shift, c.air_gauge1_min, c.air_gauge1_actual, c.air_gauge1_max, c.air_gauge1_status,
                c.air_gauge2_min, c.air_gauge2_actual, c.air_gauge2_max, c.air_gauge2_status,
+               c.outer_guide_status, c.inner_guide_status,
                c.outer_dia_min, c.outer_dia_actual, c.outer_dia_max, c.outer_dia_status,
                c.inner_dia_min, c.inner_dia_actual, c.inner_dia_max, c.inner_dia_status,
                c.mini_load, c.actual_load, c.max_load, c.load_status,
                c.min_displacement, c.actual_displacement, c.max_displacement, c.displacement_status,
+               c.hole_1_status, c.hole_2_status, c.hole_3_status, c.hole_4_status,
+               c.hole_5_status, c.hole_6_status, c.hole_7_status, c.hole_8_status,
+               c.hole_status,
                c.ok_count, c.not_ok_count, c.total_part_count, c.cycle_time,
                c.cycle_start_time, c.cycle_end_time
         FROM component_rows c
@@ -122,7 +129,8 @@ public final class OverallReportQueries {
   private static String selectMachine(MachineTable machine) {
     return """
         SELECT '%s' AS machine_code, '%s' AS entity_name, m.id, m.final_status, m.barcode, m.operator_name,
-               m.shift, %s, %s, %s, %s, %s, %s,
+               m.shift, %s, %s, %s, %s, %s, %s, %s, %s,
+               %s,
                m.ok_count, m.not_ok_count, m.total_part_count, m.cycle_time, m.cycle_start_time, m.cycle_end_time
         FROM %s m
         INNER JOIN completed_parts p
@@ -135,6 +143,8 @@ public final class OverallReportQueries {
             "air_gauge1_min", "air_gauge1_actual", "air_gauge1_max", "air_gauge1_status"),
         operationValues(machine.hasAirGauges(),
             "air_gauge2_min", "air_gauge2_actual", "air_gauge2_max", "air_gauge2_status"),
+        operationValues(machine.hasGuideStatuses(),
+            "outer_guide_status", "inner_guide_status"),
         operationValues(machine.hasDiameterChecks(),
             "outer_dia_min", "outer_dia_actual", "outer_dia_max", "outer_dia_status"),
         operationValues(machine.hasDiameterChecks(),
@@ -143,6 +153,10 @@ public final class OverallReportQueries {
             "mini_load", "actual_load", "max_load", "load_status"),
         operationValues(machine.hasLoadChecks(),
             "min_displacement", "actual_displacement", "max_displacement", "displacement_status"),
+        operationValues(machine.hasHoleStatuses(),
+            "hole_1_status", "hole_2_status", "hole_3_status", "hole_4_status",
+            "hole_5_status", "hole_6_status", "hole_7_status", "hole_8_status"),
+        operationValues(machine.machineCode().startsWith("50A-"), "hole_status"),
         machine.tableName(),
         isCommonMachine(machine.machineCode())
             ? "TRUE"
@@ -206,7 +220,9 @@ public final class OverallReportQueries {
       String entityName,
       boolean hasAirGauges,
       boolean hasDiameterChecks,
-      boolean hasLoadChecks) {
+      boolean hasLoadChecks,
+      boolean hasGuideStatuses,
+      boolean hasHoleStatuses) {
   }
 
   public record PreparedQuery(String sql, List<Object> parameters) {

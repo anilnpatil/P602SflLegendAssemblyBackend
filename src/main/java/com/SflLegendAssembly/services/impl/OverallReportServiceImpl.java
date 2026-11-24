@@ -50,7 +50,7 @@ public class OverallReportServiceImpl implements OverallReportService {
           barcodeKey,
           ignored -> new ReportAccumulator(machine.barcode()));
       report.machineRows.putIfAbsent(machine.machineCode(), machine);
-      if ("50-LH".equals(machine.machineCode()) || "50-RH".equals(machine.machineCode())) {
+      if ("50B-LH".equals(machine.machineCode()) || "50B-RH".equals(machine.machineCode())) {
         report.componentSide = machine.machineCode().endsWith("LH") ? "LH" : "RH";
         report.shift = machine.shift();
         report.completionTime = machine.cycleStartTime();

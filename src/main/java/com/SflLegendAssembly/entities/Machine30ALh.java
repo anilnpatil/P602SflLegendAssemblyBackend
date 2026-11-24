@@ -26,6 +26,10 @@ public class Machine30ALh {
   private Integer shift;
   @Column (name = "cycle_start_time")
   private LocalDateTime cycleStartTime;
+  @Column(name = "outer_guide_status")
+  private Integer outerGuideStatus;
+  @Column(name = "inner_guide_status")
+  private Integer innerGuideStatus;
   @Column (name = "air_gauge1_min")  
   private Float airGauge1Min;
   @Column (name = "air_gauge1_actual")

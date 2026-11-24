@@ -24,8 +24,8 @@ import com.SflLegendAssembly.dtos.LiveMachineStatus;
 public class ShiftCsvExportService {
 
   private static final Logger LOGGER = LoggerFactory.getLogger(ShiftCsvExportService.class);
-  private static final List<String> LH_MACHINES = List.of("30A-LH", "40A-LH", "50-LH");
-  private static final List<String> RH_MACHINES = List.of("30A-RH", "40A-RH", "50-RH");
+  private static final List<String> LH_MACHINES = List.of("30A-LH", "40A-LH", "50A-LH", "50B-LH");
+  private static final List<String> RH_MACHINES = List.of("30A-RH", "40A-RH", "50A-RH", "50B-RH");
   private static final Comparator<LiveMachineStatus> REPORT_ORDER =
       Comparator.comparing(
               LiveMachineStatus::cycleStartTime,

@@ -12,10 +12,13 @@ final class MachineStatusCsvWriter {
       "machineCode", "entityName", "id", "finalStatus", "barcode", "operatorName", "shift",
       "airGauge1Min", "airGauge1Actual", "airGauge1Max", "airGauge1Status",
       "airGauge2Min", "airGauge2Actual", "airGauge2Max", "airGauge2Status",
+      "outerGuideStatus", "innerGuideStatus",
       "outerDiaMin", "outerDiaActual", "outerDiaMax", "outerDiaStatus",
       "innerDiaMin", "innerDiaActual", "innerDiaMax", "innerDiaStatus",
       "miniLoad", "actualLoad", "maxLoad", "loadStatus",
       "minDisplacement", "actualDisplacement", "maxDisplacement", "displacementStatus",
+      "hole1Status", "hole2Status", "hole3Status", "hole4Status",
+      "hole5Status", "hole6Status", "hole7Status", "hole8Status", "holeStatus",
       "okCount", "notOkCount", "totalPartCount", "cycleTime", "cycleStartTime", "cycleEndTime");
 
   private MachineStatusCsvWriter() {
@@ -29,11 +32,14 @@ final class MachineStatusCsvWriter {
           row.operatorName(), row.shift(),
           row.airGauge1Min(), row.airGauge1Actual(), row.airGauge1Max(), row.airGauge1Status(),
           row.airGauge2Min(), row.airGauge2Actual(), row.airGauge2Max(), row.airGauge2Status(),
+          row.outerGuideStatus(), row.innerGuideStatus(),
           row.outerDiaMin(), row.outerDiaActual(), row.outerDiaMax(), row.outerDiaStatus(),
           row.innerDiaMin(), row.innerDiaActual(), row.innerDiaMax(), row.innerDiaStatus(),
           row.miniLoad(), row.actualLoad(), row.maxLoad(), row.loadStatus(),
           row.minDisplacement(), row.actualDisplacement(), row.maxDisplacement(),
-          row.displacementStatus(), row.okCount(), row.notOkCount(), row.totalPartCount(),
+          row.displacementStatus(), row.hole1Status(), row.hole2Status(), row.hole3Status(),
+          row.hole4Status(), row.hole5Status(), row.hole6Status(), row.hole7Status(),
+          row.hole8Status(), row.holeStatus(), row.okCount(), row.notOkCount(), row.totalPartCount(),
           row.cycleTime(), row.cycleStartTime(), row.cycleEndTime())));
       csv.append("\r\n");
     }

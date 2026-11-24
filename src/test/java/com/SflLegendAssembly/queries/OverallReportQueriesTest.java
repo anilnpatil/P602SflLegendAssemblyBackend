@@ -20,8 +20,10 @@ class OverallReportQueriesTest {
     String query = prepared.sql();
 
     assertThat(query)
-        .contains("FROM machine50lh")
-        .contains("FROM machine50rh")
+        .contains("FROM machine50alh")
+        .contains("FROM machine50arh")
+        .contains("FROM machine50blh")
+        .contains("FROM machine50brh")
         .contains("FROM machine30alh")
         .contains("FROM machine30arh")
         .contains("FROM machine30b")
@@ -36,7 +38,13 @@ class OverallReportQueriesTest {
         .contains("PARTITION BY part_barcode")
         .contains("p.component_side = 'LH'")
         .contains("air_gauge1_actual AS air_gauge1_actual")
+        .contains("outer_guide_status AS outer_guide_status")
+        .contains("inner_guide_status AS inner_guide_status")
         .contains("actual_displacement AS actual_displacement");
+    assertThat(query)
+        .contains("hole_1_status AS hole_1_status")
+        .contains("hole_8_status AS hole_8_status");
+    assertThat(query).contains("m.hole_status AS hole_status");
     assertThat(prepared.parameters()).hasSize(8);
   }
 
@@ -52,18 +60,22 @@ class OverallReportQueriesTest {
     assertThat(leftQuery)
         .contains("FROM machine30alh")
         .contains("FROM machine40alh")
-        .contains("FROM machine50lh")
+        .contains("FROM machine50alh")
+        .contains("FROM machine50blh")
         .contains("FROM machine30b")
         .contains("FROM machine40b")
+        .doesNotContain("SELECT '50B-RH'")
         .doesNotContain("SELECT '30A-RH'")
         .doesNotContain("SELECT '40A-RH'")
         .doesNotContain("SELECT '50-RH'");
     assertThat(rightQuery)
         .contains("FROM machine30arh")
         .contains("FROM machine40arh")
-        .contains("FROM machine50rh")
+        .contains("FROM machine50arh")
+        .contains("FROM machine50brh")
         .contains("FROM machine30b")
         .contains("FROM machine40b")
+        .doesNotContain("SELECT '50B-LH'")
         .doesNotContain("SELECT '30A-LH'")
         .doesNotContain("SELECT '40A-LH'")
         .doesNotContain("SELECT '50-LH'");
@@ -78,7 +90,7 @@ class OverallReportQueriesTest {
     assertThat(OverallReportQueries.supportsSide("BOTH")).isTrue();
     assertThatIllegalArgumentException()
         .isThrownBy(() -> OverallReportQueries.findCompletedComponents(
-            "LH; DROP TABLE machine50lh",
+            "LH; DROP TABLE machine50alh",
             LocalDate.of(2026, 10, 1),
             LocalDate.of(2026, 10, 20),
             null,
